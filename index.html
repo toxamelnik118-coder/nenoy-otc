@@ -1,0 +1,75 @@
+ 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NENOY OTC</title>
+<style>
+body {
+  background: #090e17;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 { color: #00e69a; }
+select, button {
+  width: 100%;
+  padding: 16px;
+  margin: 10px 0;
+  border-radius: 12px;
+  font-size: 18px;
+  border: none;
+}
+select {
+  background: #192333;
+  color: white;
+}
+button {
+  background: #00e69a;
+  color: black;
+  font-weight: bold;
+}
+#result {
+  background: #192333;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h1>NENOY OTC</h1>
+<p>MARKET ANALYZER</p>
+
+<select id="asset">
+<option>EUR/USD OTC</option>
+<option>GBP/USD OTC</option>
+<option>AUD/CHF OTC</option>
+<option>USD/JPY OTC</option>
+<option>USD/CAD OTC</option>
+<option>USD/CHF OTC</option>
+<option>EUR/JPY OTC</option>
+<option>GBP/JPY OTC</option>
+</select>
+
+<select id="time">
+<option>1 хвилина</option>
+<option>5 хвилин</option>
+<option>15 хвилин</option>
+</select>
+
+<button onclick="analyze()">АНАЛІЗУВАТИ</button>
+
+<div id="result">Очікування аналізу...</div>
+
+<script>
+function analyze() {
+  const asset = document.getElementById("asset").value;
+  document.getElementById("result").textContent =
+    asset + ": джерело ринкових даних ще не підключено.";
+}
+</script>
+</body>
+</html>
