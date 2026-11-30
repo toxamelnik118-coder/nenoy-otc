@@ -1,3 +1,4 @@
+
 name: Test OTC API
 
 on:
@@ -11,6 +12,6 @@ jobs:
         env:
           OTC_API_KEY: ${{ secrets.OTC_API_KEY }}
         run: |
-          curl --fail --silent --show-error \
+          curl --fail-with-body --silent --show-error \
             -H "Authorization: Bearer $OTC_API_KEY" \
             https://otcharts.com/v1/usage
