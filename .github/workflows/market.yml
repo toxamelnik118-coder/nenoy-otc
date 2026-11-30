@@ -1,0 +1,16 @@
+name: Test OTC API
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check API connection
+        env:
+          OTC_API_KEY: ${{ secrets.OTC_API_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $OTC_API_KEY" \
+            https://otcharts.com/v1/usage
